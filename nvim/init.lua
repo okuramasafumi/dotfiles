@@ -708,19 +708,19 @@ require("lazy").setup({
 })
 
 -- Misc
-vim.opt.termguicolors = true  -- True color
-vim.opt.number = true         -- Current line has 0 relative number so showing absolute number
+vim.opt.termguicolors = true -- True color
+vim.opt.number = true        -- Current line has 0 relative number so showing absolute number
 vim.opt.foldenable = true
-vim.opt.foldlevel = 99        -- For ufo
-vim.opt.foldlevelstart = 99   -- For ufo
-vim.opt.expandtab = true      -- Insert whitespaces with tabb key
-vim.opt.tabstop = 2           -- Tab is 2 whitespaces
+vim.opt.foldlevel = 99       -- For ufo
+vim.opt.foldlevelstart = 99  -- For ufo
+vim.opt.expandtab = true     -- Insert whitespaces with tabb key
+vim.opt.tabstop = 2          -- Tab is 2 whitespaces
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
-vim.opt.spelllang = "en,cjk"     -- Spellcheck language
-vim.opt.undofile = true          -- Persistent undo
-vim.opt.laststatus = 3           -- always and ONLY the last window
-vim.opt.grepprg = "rg --vimgrep" -- Use ripgrep for grep
+vim.opt.spelllang = "en,cjk"
+vim.opt.undofile = true -- Persistent undo
+vim.opt.laststatus = 3  -- always and ONLY the last window
+vim.opt.grepprg = "rg --vimgrep"
 vim.opt.grepformat = "%f:%l:%c:%m"
 vim.opt.statuscolumn =
 [[%C%s%=%{v:virtnum != 0 ? '' : (v:relnum == 0 ? v:lnum : (v:lnum < line('.') ? '+' : '-') . v:relnum)} ]] -- current line number and relative numbers with + and - signs
@@ -887,20 +887,20 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- See `:help vim.lsp.*` for documentation on any of the below functions
     wk.add({
       buffer = ev.buf,
-      { "gD", vim.lsp.buf.declaration, desc = 'Go to declaration' },
-      { "gd", vim.lsp.buf.definition, desc = 'Go to definition' },
-      { "K", vim.lsp.buf.hover, desc = 'Hover' },
-      { "gi", vim.lsp.buf.implementation, desc = 'Go to implementation' },
-      { "<leader>k", vim.lsp.buf.signature_help, desc = 'Show signature help' },
+      { "gD",         vim.lsp.buf.declaration,     desc = 'Go to declaration' },
+      { "gd",         vim.lsp.buf.definition,      desc = 'Go to definition' },
+      { "K",          vim.lsp.buf.hover,           desc = 'Hover' },
+      { "gi",         vim.lsp.buf.implementation,  desc = 'Go to implementation' },
+      { "<leader>k",  vim.lsp.buf.signature_help,  desc = 'Show signature help' },
       -- ['<space>wa'] = { vim.lsp.buf.add_workspace_folder, opts },
       -- ['<space>wr'] = { vim.lsp.buf.remove_workspace_folder, opts },
       -- ['<space>wl'] = { function()
       --   print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
       -- end, opts },
-      { "TD", vim.lsp.buf.type_definition, desc = 'Go to type definition' },
-      { "<leader>rn", vim.lsp.buf.rename, desc = 'Rename' },
-      { "<leader>ca", vim.lsp.buf.code_action, desc = 'Code action', mode = { 'n', 'v' } },
-      { "gr", vim.lsp.buf.references, desc = 'Go to references' },
+      { "TD",         vim.lsp.buf.type_definition, desc = 'Go to type definition' },
+      { "<leader>rn", vim.lsp.buf.rename,          desc = 'Rename' },
+      { "<leader>ca", vim.lsp.buf.code_action,     desc = 'Code action',          mode = { 'n', 'v' } },
+      { "gr",         vim.lsp.buf.references,      desc = 'Go to references' },
       -- ['<space>f'] = { { function()
       --   vim.lsp.buf.format { async = true }
       -- end, 'Format' }, opts },
