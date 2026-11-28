@@ -37,6 +37,7 @@ brew "zsh" # Shell
 
 cask "1password" # Password manager
 cask "1password-cli" # Password manager
+cask "bettertouchtool" # Automation
 cask "chatgpt" # LLM, coding agent
 cask "codex" # Coding agent
 cask "copilot-cli" # Coding agent
