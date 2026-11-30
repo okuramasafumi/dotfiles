@@ -524,6 +524,49 @@ require("lazy").setup({
       require("blame").setup()
     end
   },
+  -- AI
+  {
+    "olimorris/codecompanion.nvim",
+    version = "^19.0.0",
+    opts = {
+      adapters = {
+        acp = {
+          codex = function()
+            return require("codecompanion.adapters").extend("codex", {
+              defaults = {
+                auth_method = "chat-gpt",
+              },
+            })
+          end,
+        },
+      },
+      interactions = {
+        chat = {
+          adapter = "codex",
+        },
+      },
+    },
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+  },
+  {
+    "zbirenbaum/copilot.lua", -- copilot
+    cmd = "Copilot",
+    event = "InsertEnter",
+    config = function()
+      require("copilot").setup({
+        suggestion = {
+          auto_trigger = true,
+          keymap = {
+            accept = "<Tab>"
+          }
+        },
+        copilot_node_command = "/opt/homebrew/opt/node@24/bin/node",
+      })
+    end,
+  },
   -- Misc section
   {
     "folke/which-key.nvim", -- Key bindings
@@ -601,22 +644,6 @@ require("lazy").setup({
         { "<C-l>", ss.move_cursor_right, desc = "Move cursor right" },
       })
     end
-  },
-  {
-    "zbirenbaum/copilot.lua", -- copilot
-    cmd = "Copilot",
-    event = "InsertEnter",
-    config = function()
-      require("copilot").setup({
-        suggestion = {
-          auto_trigger = true,
-          keymap = {
-            accept = "<Tab>"
-          }
-        },
-        copilot_node_command = "/opt/homebrew/opt/node@24/bin/node",
-      })
-    end,
   },
   "wsdjeg/vim-fetch",    -- Line number and column number
   'jghauser/mkdir.nvim', -- Create directory when it's missing
