@@ -542,10 +542,25 @@ require("lazy").setup({
       },
       interactions = {
         chat = {
-          adapter = "codex",
+          adapter = "copilot",
         },
       },
     },
+    config = function(_, opts)
+      -- v19 resolves built-in aliases before custom prompts with the same alias.
+      local library = require("codecompanion.prompt_library")
+      local load_builtins = library.load_builtins
+      library.load_builtins = function(context)
+        local prompts = load_builtins(context)
+        for _, prompt in ipairs(prompts) do
+          if prompt.opts.alias == "explain" then
+            prompt.opts.adapter = { name = "copilot", model = "claude-haiku-5.5" }
+          end
+        end
+        return prompts
+      end
+      require("codecompanion").setup(opts)
+    end,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
