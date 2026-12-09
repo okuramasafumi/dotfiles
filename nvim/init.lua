@@ -896,7 +896,7 @@ vim.lsp.config('jsonls', {
 })
 
 -- ruby-lsp.nvim and typescript-tools.nvim configure and enable their own servers.
-vim.lsp.enable({ 'lua_ls', 'jsonls', 'yamlls' })
+vim.lsp.enable({ 'herb_ls', 'lua_ls', 'jsonls', 'yamlls' })
 
 -- listen lsp-progress event and refresh lualine
 vim.api.nvim_create_augroup("lualine_augroup", { clear = true })
