@@ -162,7 +162,6 @@ require("lazy").setup({
             }
           },
           { name = 'tags' },
-          { name = 'lazydev', group_index = 0 }
         })
       })
       cmp.setup.filetype('ruby', {
@@ -723,17 +722,6 @@ require("lazy").setup({
       bg_y_padding = 32,
       save_path = "~/codesnap/"
     }
-  },
-  {
-    "folke/lazydev.nvim", -- Lua development
-    ft = "lua",           -- only load on lua files
-    opts = {
-      library = {
-        -- See the configuration section for more details
-        -- Load luvit types when the `vim.uv` word is found
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-      },
-    },
   },
   {
     "folke/todo-comments.nvim",

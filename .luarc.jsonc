@@ -1,0 +1,4 @@
+{
+  "diagnostics.globals": ["vim"],
+  "workspace.ignoreDir": [".vscode", "/.agents.local/"]
+}
