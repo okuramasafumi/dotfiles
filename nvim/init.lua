@@ -479,11 +479,6 @@ require("lazy").setup({
   -- JavaScript/TypeScript
   "MaxMEllon/vim-jsx-pretty",
   { 'dmmulroy/ts-error-translator.nvim' }, -- Better TypeScript error message
-  {
-    "pmizio/typescript-tools.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    opts = {},
-  },
   -- Git
   {
     'NeogitOrg/neogit', -- Git interface
@@ -883,8 +878,8 @@ vim.lsp.config('jsonls', {
   },
 })
 
--- ruby-lsp.nvim and typescript-tools.nvim configure and enable their own servers.
-vim.lsp.enable({ 'herb_ls', 'lua_ls', 'jsonls', 'yamlls' })
+-- ruby-lsp.nvim configure and enable their own servers.
+vim.lsp.enable({ 'herb_ls', 'lua_ls', 'jsonls', 'tsc', 'yamlls' })
 
 -- listen lsp-progress event and refresh lualine
 vim.api.nvim_create_augroup("lualine_augroup", { clear = true })
