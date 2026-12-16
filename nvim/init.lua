@@ -87,9 +87,8 @@ require("lazy").setup({
   },
   {
     'linrongbin16/lsp-progress.nvim',
-    config = function()
-      require('lsp-progress').setup()
-    end
+    version = 'v3.0.0',
+    opts = {}
   },
   -- Editing support
   {
