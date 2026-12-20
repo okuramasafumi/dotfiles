@@ -464,13 +464,11 @@ require("lazy").setup({
   "pocke/rbs.vim",          -- Including filetype detector
   "slim-template/vim-slim", -- Slim template
   {
-    'okuramasafumi/ruby-lsp.nvim',
+    'adam12/ruby-lsp.nvim',
     dependencies = {
       'nvim-lua/plenary.nvim',
     },
-    branch = 'codelens-deprecation',
     opts = {
-      use_launcher = false,
       autodetect_tools = true
     },
   },
