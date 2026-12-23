@@ -250,7 +250,7 @@ require("lazy").setup({
   -- Telescope
   {
     'nvim-telescope/telescope-fzf-native.nvim', -- Faster sort
-    build = 'make'
+    build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install'
   },
   {
     'nvim-telescope/telescope.nvim',
